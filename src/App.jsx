@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { allVideos, featured, onlyHaters, sections } from './data.js'
+import { allVideos, featured, highlights, sections } from './data.js'
 import VideoCard from './components/VideoCard.jsx'
 import Contact from './components/Contact.jsx'
 
@@ -75,13 +75,14 @@ export default function App() {
           </div>
         </div>
 
-        <div className="mt-4 grid items-center gap-6 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-4 md:grid-cols-[1.5fr_1fr] md:p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <VideoCard video={onlyHaters} large />
+        {highlights.map((h) => (
+        <div key={h.url} className="mt-4 grid items-center gap-6 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-4 md:grid-cols-[1.5fr_1fr] md:p-5 dark:border-zinc-800 dark:bg-zinc-900">
+          <VideoCard video={h} large />
           <div className="md:pr-4">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Only Haters</h2>
-            <p className="mt-2 text-zinc-500 dark:text-zinc-400">Crypto project promo video.</p>
+            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{h.title}</h2>
+            <p className="mt-2 text-zinc-500 dark:text-zinc-400">{h.blurb}</p>
             <a
-              href={onlyHaters.url}
+              href={h.url}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-rec px-6 font-semibold text-white transition hover:brightness-110"
@@ -90,6 +91,7 @@ export default function App() {
             </a>
           </div>
         </div>
+        ))}
       </section>
 
       {/* All videos */}
