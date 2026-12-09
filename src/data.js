@@ -68,7 +68,7 @@ export const sections = [
   {
     id: 'other', title: 'Other clients', videos: [
       drive('Web3 Project', '1PASRTERBaHyr7wyZrW4TtLOAr08Nn3fP'),
-      drive('NFT Promo', '1ICt1idOYnt2d0-OhaXi2ParT8_ZCj-kJ'),
+      drive('DLT Alert', '1ICt1idOYnt2d0-OhaXi2ParT8_ZCj-kJ'),
       drive('App Promo', '1BIjWxqPZtjIJNe0Q0JxeEnNcV3lLGyF5'),
     ],
   },
