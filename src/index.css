@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-brand: #7c5cf0;
+  --color-rec: #ff3b30;
+}
