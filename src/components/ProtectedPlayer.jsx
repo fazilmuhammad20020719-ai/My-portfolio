@@ -76,20 +76,12 @@ export default function ProtectedPlayer() {
             className="absolute inset-0 h-full w-full border-0"
           />
 
-          {/* Big centre watermark */}
-          <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="-rotate-12 text-center font-display font-extrabold uppercase leading-none tracking-tight text-white/30 [text-shadow:0_2px_12px_rgba(0,0,0,.45)]">
-              <div className="text-[9vw] sm:text-7xl">Fazil Portfolio</div>
-              <div className="mt-2 text-[3.5vw] tracking-[0.2em] sm:text-2xl">Not published · Do not share</div>
-            </div>
-          </div>
-
           {/* Repeating diagonal watermark across the whole picture */}
-          <div className="pointer-events-none absolute -inset-1/2 flex -rotate-[24deg] flex-col justify-center gap-14 opacity-[0.16]">
-            {Array.from({ length: 14 }).map((_, row) => (
+          <div className="pointer-events-none absolute -inset-1/2 flex -rotate-[24deg] flex-col justify-center gap-28 opacity-[0.07]">
+            {Array.from({ length: 7 }).map((_, row) => (
               <div
                 key={row}
-                className="whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.3em] text-white sm:text-base"
+                className="whitespace-nowrap font-display text-xs font-bold uppercase tracking-[0.3em] text-white"
                 style={{ marginLeft: `${(row % 2) * -120}px` }}
               >
                 {Array.from({ length: 12 }).map(() => MARK).join('      ')}
