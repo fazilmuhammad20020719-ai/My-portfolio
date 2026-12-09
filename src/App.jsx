@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { allVideos, featured, highlights, sections } from './data.js'
-import VideoCard from './components/VideoCard.jsx'
+import VideoCard, { watchProps } from './components/VideoCard.jsx'
+import ProtectedPlayer from './components/ProtectedPlayer.jsx'
 import Contact from './components/Contact.jsx'
 
 const wrap = 'mx-auto w-full max-w-[1240px] px-4 sm:px-[5vw]'
@@ -82,9 +83,7 @@ export default function App() {
             <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{h.title}</h2>
             <p className="mt-2 text-zinc-500 dark:text-zinc-400">{h.blurb}</p>
             <a
-              href={h.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...watchProps(h)}
               className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-rec px-6 font-semibold text-white transition hover:brightness-110"
             >
               ▶ Watch video
@@ -144,6 +143,7 @@ export default function App() {
       </section>
 
       <Contact wrap={wrap} />
+      <ProtectedPlayer />
 
       <footer className="border-t border-zinc-200 py-8 text-sm text-zinc-500 dark:border-zinc-800">
         <div className={wrap}>Each video opens in a new tab.</div>

@@ -20,10 +20,13 @@ const HAS_THUMB = new Set([
   '1GFo3EfWXJYG1SjWgQpaKJpLU7uXoMAtV', '1OydhMC7Ow7rwofawUZTy9tLFEWTg2ukt', '1cQQX9k-DxbwTHVPlzR6ze3ka26Baqx5h',
   '1pqADsnGX4M9In0NGFc32ZUxHJmXcJSJh', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR', '14znU7WBLyzVShrtajLALFL8g1yTgkUBM',
   '1ktDq5n-vCjMqdt1z65gJV873jBtV08-0', '1G_eoo3u2arqWJdHZT2n_xWLkmeS8Cuy1', '1fGLJMUGU7-LaVEVxZ6QudFe5nNGSDRbe',
-  '1ICt1idOYnt2d0-OhaXi2ParT8_ZCj-kJ', 'ig_Ddg2_q9mZ9a',
+  '1ICt1idOYnt2d0-OhaXi2ParT8_ZCj-kJ', 'ig_Ddg2_q9mZ9a', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg',
+  '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_',
 ])
 
-const thumbFor = (key) => (HAS_THUMB.has(key) ? `thumbs/${key}.jpg` : null)
+// Thumbnails supplied as images other than .jpg
+const THUMB_EXT = { '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG': 'webp' }
+const thumbFor = (key) => (HAS_THUMB.has(key) || THUMB_EXT[key] ? `thumbs/${key}.${THUMB_EXT[key] || 'jpg'}` : null)
 
 const drive = (title, id) => ({ title, url: `https://drive.google.com/file/d/${id}/view`, thumb: thumbFor(id) })
 
@@ -40,6 +43,9 @@ export const highlights = [
   { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
   { ...drive('IS6FX Marketing Clip', '1gIBWu-7v8jKLYSM2o0gWk6o5JB2O25mA'), blurb: 'Marketing clip for IS6FX.' },
   { ...drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'), blurb: 'Tutorial video.' },
+  { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true, blurb: 'IS6FX rebranding academy animation. Ongoing project, not yet published.' },
+  { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true, blurb: 'IS6FX rebranding tutorial video. Ongoing project, not yet published.' },
+  { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
 ]
 
 export const sections = [
@@ -50,6 +56,7 @@ export const sections = [
       drive('Clip 3', '11p-GAoAQeZKj47rwUOXRP1uzSstOF3BW'),
       drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'),
       drive('Course', '1GFo3EfWXJYG1SjWgQpaKJpLU7uXoMAtV'),
+      { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true },
     ],
   },
   {
@@ -57,6 +64,8 @@ export const sections = [
       link('Tutorial', 'https://youtu.be/FjV2YIQk9VE'),
       link('Academy', 'https://youtu.be/S2hqEc6a_IM'),
       link('Marketing Clip', 'https://www.instagram.com/reel/Ddg2_q9mZ9a/'),
+      { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true },
+      { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true },
     ],
   },
   {
