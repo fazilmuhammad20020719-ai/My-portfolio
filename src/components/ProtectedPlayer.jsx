@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-// Ongoing (unpublished) videos play here, inside the site, with a large
-// watermark over the picture, instead of opening the Drive page directly.
+// Ongoing (unpublished) videos play here, inside the site, with a faint
+// repeating watermark over the picture, instead of opening the Drive page.
 // This discourages screen recording and sharing; it can't stop it completely.
 
 const EVENT = 'play-protected'
@@ -15,10 +15,24 @@ const previewUrl = (url) => {
   return id ? `https://drive.google.com/file/d/${id}/preview` : url
 }
 
-const MARK = 'FAZIL PORTFOLIO · NOT PUBLISHED'
+// One diagonal tile, repeated by CSS, so the watermark fits any screen size.
+const TILE = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='150'>` +
+    `<text x='150' y='80' text-anchor='middle' transform='rotate(-22 150 75)' ` +
+    `font-family='Archivo, Arial, sans-serif' font-size='12' font-weight='700' letter-spacing='3' ` +
+    `fill='white' fill-opacity='0.13'>FAZIL PORTFOLIO · NOT PUBLISHED</text></svg>`,
+)}")`
 
 export default function ProtectedPlayer() {
   const [video, setVideo] = useState(null)
+  const [expanded, setExpanded] = useState(false) // fallback full screen (iPhone)
+  const frameRef = useRef(null)
+
+  const close = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.()
+    setExpanded(false)
+    setVideo(null)
+  }
 
   useEffect(() => {
     const open = (e) => setVideo(e.detail)
@@ -28,14 +42,40 @@ export default function ProtectedPlayer() {
 
   useEffect(() => {
     if (!video) return
-    const onKey = (e) => e.key === 'Escape' && setVideo(null)
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (expanded) exitFullScreen()
+      else close()
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [video])
+  }, [video, expanded])
+
+  // Full screen keeps the watermark because the whole frame (video + overlay) goes full screen.
+  // The frame fills the screen right away; the browser's own full screen is added where allowed.
+  const goFullScreen = () => {
+    setExpanded(true)
+    const el = frameRef.current
+    el?.requestFullscreen?.()
+      .then(() => screen.orientation?.lock?.('landscape'))
+      .catch(() => {})
+  }
+
+  const exitFullScreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.()
+    setExpanded(false)
+  }
+
+  // Leaving the browser's full screen (back gesture, Esc) also shrinks the player.
+  useEffect(() => {
+    const onChange = () => !document.fullscreenElement && setExpanded(false)
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
 
   if (!video) return null
 
@@ -44,29 +84,44 @@ export default function ProtectedPlayer() {
       role="dialog"
       aria-modal="true"
       aria-label={video.title}
-      className="fixed inset-0 z-50 grid place-items-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
-      onClick={() => setVideo(null)}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm sm:p-6"
+      onClick={close}
     >
       <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-3 flex items-center justify-between gap-3 text-white">
+        <div className="mb-3 flex items-start justify-between gap-3 px-3 text-white sm:px-0">
           <div className="min-w-0">
-            <p className="truncate font-display text-lg font-extrabold sm:text-xl">{video.title}</p>
-            <p className="text-xs font-semibold uppercase tracking-wide text-amber-400">
-              Ongoing project · Not published · Preview only
+            <p className="font-display text-lg font-extrabold leading-tight sm:text-xl">{video.title}</p>
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-amber-400 sm:text-xs">
+              Ongoing project · Not published
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setVideo(null)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-2xl leading-none hover:bg-white/20"
-            aria-label="Close video"
-          >
-            ×
-          </button>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={goFullScreen}
+              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+              aria-label="Full screen"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-white stroke-2" aria-hidden="true">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={close}
+              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-2xl leading-none hover:bg-white/20"
+              aria-label="Close video"
+            >
+              ×
+            </button>
+          </div>
         </div>
 
         <div
-          className="relative aspect-video select-none overflow-hidden rounded-xl bg-black"
+          ref={frameRef}
+          className={`select-none overflow-hidden bg-black ${
+            expanded ? 'fixed inset-0 z-[60]' : 'relative aspect-video w-full sm:rounded-xl'
+          }`}
           onContextMenu={(e) => e.preventDefault()}
         >
           <iframe
@@ -76,21 +131,22 @@ export default function ProtectedPlayer() {
             className="absolute inset-0 h-full w-full border-0"
           />
 
-          {/* Repeating diagonal watermark across the whole picture */}
-          <div className="pointer-events-none absolute -inset-1/2 flex -rotate-[24deg] flex-col justify-center gap-28 opacity-[0.07]">
-            {Array.from({ length: 7 }).map((_, row) => (
-              <div
-                key={row}
-                className="whitespace-nowrap font-display text-xs font-bold uppercase tracking-[0.3em] text-white"
-                style={{ marginLeft: `${(row % 2) * -120}px` }}
-              >
-                {Array.from({ length: 12 }).map(() => MARK).join('      ')}
-              </div>
-            ))}
-          </div>
+          {/* Faint repeating diagonal watermark across the whole picture */}
+          <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: TILE, backgroundSize: '300px 150px' }} />
 
           {/* Covers Drive's "open in new window" button so the original file isn't one click away */}
-          <div className="absolute right-0 top-0 h-20 w-32" aria-hidden="true" />
+          <div className="absolute right-0 top-0 h-14 w-20 sm:h-20 sm:w-32" aria-hidden="true" />
+
+          {expanded && (
+            <button
+              type="button"
+              onClick={exitFullScreen}
+              className="absolute left-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-2xl leading-none text-white"
+              aria-label="Exit full screen"
+            >
+              ×
+            </button>
+          )}
         </div>
       </div>
     </div>
