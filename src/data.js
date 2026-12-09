@@ -35,6 +35,7 @@ const link = (title, url) => {
 }
 
 export const featured = drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb3Km0TsexhE6Q')
+export const onlyHaters = drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR')
 
 export const sections = [
   {
@@ -111,7 +112,6 @@ export const sections = [
   {
     id: 'crypto', title: 'Crypto projects', videos: [
       drive('Sol Sniper 2', '1Yh5WK77arJ3aRUe1aJxiUIky_Ysci91B'),
-      drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'),
       drive('INTBNB', '1aYSGWjK-oQ_d0-w6e2jDo3lyV7E_DI9m'),
       drive('Inteliquant', '1ECitNXUukv2ThcKzbyfbIHE_FbsJFSlh'),
       drive('Pinex', '14znU7WBLyzVShrtajLALFL8g1yTgkUBM'),
@@ -130,4 +130,4 @@ export const sections = [
   },
 ]
 
-export const allVideos = sections.flatMap((s) => s.videos)
+export const allVideos = [...sections.flatMap((s) => s.videos), onlyHaters]
