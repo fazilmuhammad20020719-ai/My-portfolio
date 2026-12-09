@@ -117,10 +117,28 @@ export default function ProtectedPlayer() {
           </div>
         </div>
 
+        <div ref={frameRef} className={expanded ? 'fixed inset-0 z-[60] flex flex-col bg-black' : 'w-full'}>
+          {/* Full-screen top bar: kept outside the video so it never covers Drive's controls */}
+          {expanded && (
+            <div className="flex h-12 shrink-0 items-center gap-3 px-2 text-white">
+              <button
+                type="button"
+                onClick={exitFullScreen}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-2xl leading-none hover:bg-white/20"
+                aria-label="Exit full screen"
+              >
+                ×
+              </button>
+              <p className="truncate font-display text-sm font-bold">{video.title}</p>
+            </div>
+          )}
+
         <div
-          ref={frameRef}
-          className={`select-none overflow-hidden bg-black ${
-            expanded ? 'fixed inset-0 z-[60]' : 'relative aspect-video w-full sm:rounded-xl'
+          className={`relative select-none overflow-hidden bg-black ${
+            expanded
+              ? 'min-h-0 flex-1'
+              : // Phones get a taller box so Drive's touch controls fit; larger screens use 16:9
+                'aspect-square max-h-[62svh] w-full sm:max-h-none sm:aspect-video sm:rounded-xl'
           }`}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -136,17 +154,7 @@ export default function ProtectedPlayer() {
 
           {/* Covers Drive's "open in new window" button so the original file isn't one click away */}
           <div className="absolute right-0 top-0 h-14 w-20 sm:h-20 sm:w-32" aria-hidden="true" />
-
-          {expanded && (
-            <button
-              type="button"
-              onClick={exitFullScreen}
-              className="absolute left-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-2xl leading-none text-white"
-              aria-label="Exit full screen"
-            >
-              ×
-            </button>
-          )}
+        </div>
         </div>
       </div>
     </div>
