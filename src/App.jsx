@@ -105,10 +105,7 @@ export default function App() {
           const list = visible.filter((s) => g.ids.includes(s.id))
           if (list.length === 0) return null
           return (
-            <div key={g.id} id={g.id} className="scroll-mt-20 [&:not(:first-child)]:mt-16">
-              <h2 className="mb-2 rounded-2xl bg-zinc-950 px-5 py-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl dark:bg-zinc-100 dark:text-zinc-950">
-                {g.title}
-              </h2>
+            <div key={g.id} id={g.id} className="scroll-mt-20">
               {list.map((s) => (
                 <div key={s.id} id={s.id} className="mt-10 scroll-mt-20 border-t border-zinc-200 pt-6 dark:border-zinc-800">
                   <h3 className="mb-5 flex flex-wrap items-baseline gap-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
