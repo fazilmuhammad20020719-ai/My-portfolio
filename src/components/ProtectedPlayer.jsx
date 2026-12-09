@@ -26,7 +26,11 @@ const TILE = `url("data:image/svg+xml,${encodeURIComponent(
 export default function ProtectedPlayer() {
   const [video, setVideo] = useState(null)
   const [expanded, setExpanded] = useState(false) // fallback full screen (iPhone)
+  // On phones Drive's player only lays out its controls properly when it has the whole
+  // screen, so phones always open in the full-screen layout.
+  const [phone, setPhone] = useState(false)
   const frameRef = useRef(null)
+  const full = expanded || phone
 
   const close = () => {
     if (document.fullscreenElement) document.exitFullscreen?.()
@@ -35,7 +39,10 @@ export default function ProtectedPlayer() {
   }
 
   useEffect(() => {
-    const open = (e) => setVideo(e.detail)
+    const open = (e) => {
+      setPhone(window.matchMedia('(max-width: 639px)').matches)
+      setVideo(e.detail)
+    }
     window.addEventListener(EVENT, open)
     return () => window.removeEventListener(EVENT, open)
   }, [])
@@ -44,7 +51,7 @@ export default function ProtectedPlayer() {
     if (!video) return
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      if (expanded) exitFullScreen()
+      if (expanded && !phone) exitFullScreen()
       else close()
     }
     document.addEventListener('keydown', onKey)
@@ -53,7 +60,7 @@ export default function ProtectedPlayer() {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [video, expanded])
+  }, [video, expanded, phone])
 
   // Full screen keeps the watermark because the whole frame (video + overlay) goes full screen.
   // The frame fills the screen right away; the browser's own full screen is added where allowed.
@@ -117,28 +124,45 @@ export default function ProtectedPlayer() {
           </div>
         </div>
 
-        <div ref={frameRef} className={expanded ? 'fixed inset-0 z-[60] flex flex-col bg-black' : 'w-full'}>
+        <div
+          ref={frameRef}
+          className={full ? 'fixed inset-0 z-[60] flex flex-col bg-black pb-[env(safe-area-inset-bottom)]' : 'w-full'}
+        >
           {/* Full-screen top bar: kept outside the video so it never covers Drive's controls */}
-          {expanded && (
-            <div className="flex h-12 shrink-0 items-center gap-3 px-2 text-white">
+          {full && (
+            <div className="flex min-h-12 shrink-0 items-center gap-3 px-2 pt-[env(safe-area-inset-top)] text-white">
               <button
                 type="button"
-                onClick={exitFullScreen}
+                onClick={phone ? close : exitFullScreen}
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-2xl leading-none hover:bg-white/20"
-                aria-label="Exit full screen"
+                aria-label={phone ? 'Close video' : 'Exit full screen'}
               >
                 ×
               </button>
-              <p className="truncate font-display text-sm font-bold">{video.title}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-sm font-bold">{video.title}</p>
+                <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-amber-400">
+                  Ongoing project · Not published
+                </p>
+              </div>
+              {phone && (
+                <button
+                  type="button"
+                  onClick={goFullScreen}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+                  aria-label="Full screen"
+                >
+                  <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-white stroke-2" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                  </svg>
+                </button>
+              )}
             </div>
           )}
 
         <div
           className={`relative select-none overflow-hidden bg-black ${
-            expanded
-              ? 'min-h-0 flex-1'
-              : // Phones get a taller box so Drive's touch controls fit; larger screens use 16:9
-                'aspect-square max-h-[62svh] w-full sm:max-h-none sm:aspect-video sm:rounded-xl'
+            full ? 'min-h-0 flex-1' : 'aspect-video w-full rounded-xl'
           }`}
           onContextMenu={(e) => e.preventDefault()}
         >
