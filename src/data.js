@@ -42,12 +42,13 @@ export const featured = drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb
 // Large blocks shown under the SaaS explainer, in this order
 export const highlights = [
   { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
+  { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
+  { ...drive('Bybit Promo', '1E91iUneAuhp8Xj22c4VGYur42qxr_0g8'), blurb: 'Promo video for Bybit.' },
   { ...drive('FundedFast', '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC'), blurb: 'Promo video for FundedFast.' },
   { ...drive('IS6FX Marketing Clip', '1gIBWu-7v8jKLYSM2o0gWk6o5JB2O25mA'), blurb: 'Marketing clip for IS6FX.' },
   { ...drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'), blurb: 'Tutorial video.' },
   { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true, blurb: 'IS6FX rebranding academy animation. Ongoing project, not yet published.' },
   { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true, blurb: 'IS6FX rebranding tutorial video. Ongoing project, not yet published.' },
-  { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
 ]
 
 export const sections = [
