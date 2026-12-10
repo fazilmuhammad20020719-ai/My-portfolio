@@ -3,6 +3,7 @@
 // A thumbnail is used when public/thumbs/<FILE_ID>.jpg exists (see HAS_THUMB below).
 
 const HAS_THUMB = new Set([
+  '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC',
   '1-PZdORIO3tmJ28hAM1ac5-D0KjAXqbaC', '102hhP6HBftqRMjebqe7ziDoGvqXe3uW9', '11p-GAoAQeZKj47rwUOXRP1uzSstOF3BW',
   '143iQvK_h8DajuEqoRlhxXalyq4t2-6eA', '14_SXBIAHnLWJmqy_kbbmfoCJY7X4egi0', '14dtBGfXqEAOcXKnF1Ey6zseNKK1wZrUh',
   '16arAuReIrMWGYrgg6cZY7FcpWFmk141W', '17q0u8c6WRgQNIoa6WJ0C984LP2MXuxN5', '19BSB3iyppzX8xsrOM6zDje_QAsvQPuCU',
@@ -41,6 +42,7 @@ export const featured = drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb
 // Large blocks shown under the SaaS explainer, in this order
 export const highlights = [
   { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
+  { ...drive('FundedFast', '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC'), blurb: 'Promo video for FundedFast.' },
   { ...drive('IS6FX Marketing Clip', '1gIBWu-7v8jKLYSM2o0gWk6o5JB2O25mA'), blurb: 'Marketing clip for IS6FX.' },
   { ...drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'), blurb: 'Tutorial video.' },
   { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true, blurb: 'IS6FX rebranding academy animation. Ongoing project, not yet published.' },
@@ -83,7 +85,7 @@ export const sections = [
   {
     id: 'other', title: 'Other clients', videos: [
       drive('Web3 Project', '1PASRTERBaHyr7wyZrW4TtLOAr08Nn3fP'),
-      drive('DLT Alert', '1ICt1idOYnt2d0-OhaXi2ParT8_ZCj-kJ'),
+      link('DLT Alert', 'https://youtu.be/UqLu_2JQU1E'), // Drive copy was an unplayable file
       drive('App Promo', '1BIjWxqPZtjIJNe0Q0JxeEnNcV3lLGyF5'),
     ],
   },
