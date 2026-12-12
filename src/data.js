@@ -3,6 +3,7 @@
 // A thumbnail is used when public/thumbs/<FILE_ID>.jpg exists (see HAS_THUMB below).
 
 const HAS_THUMB = new Set([
+  '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4',
   '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC',
   '1-PZdORIO3tmJ28hAM1ac5-D0KjAXqbaC', '102hhP6HBftqRMjebqe7ziDoGvqXe3uW9', '11p-GAoAQeZKj47rwUOXRP1uzSstOF3BW',
   '143iQvK_h8DajuEqoRlhxXalyq4t2-6eA', '14_SXBIAHnLWJmqy_kbbmfoCJY7X4egi0', '14dtBGfXqEAOcXKnF1Ey6zseNKK1wZrUh',
@@ -42,6 +43,7 @@ export const featured = drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb
 // Large blocks shown under the SaaS explainer, in this order
 export const highlights = [
   { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
+  { ...drive('Pennio App Promo', '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4'), blurb: 'App promo video for Pennio.' },
   { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
   { ...drive('Bybit Promo', '1E91iUneAuhp8Xj22c4VGYur42qxr_0g8'), blurb: 'Promo video for Bybit.' },
   { ...drive('FundedFast', '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC'), blurb: 'Promo video for FundedFast.' },
