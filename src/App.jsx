@@ -63,8 +63,8 @@ export default function App() {
         <div className="grid items-center gap-6 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-4 md:grid-cols-[1.5fr_1fr] md:p-5 dark:border-zinc-800 dark:bg-zinc-900">
           <VideoCard video={featured} large />
           <div className="md:pr-4">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">SaaS Explainer Animation</h2>
-            <p className="mt-2 text-zinc-500 dark:text-zinc-400">Animated explainer video for a SaaS product.</p>
+            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{featured.title}</h2>
+            <p className="mt-2 text-zinc-500 dark:text-zinc-400">{featured.blurb}</p>
             <a
               href={featured.url}
               target="_blank"

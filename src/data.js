@@ -3,6 +3,7 @@
 // A thumbnail is used when public/thumbs/<FILE_ID>.jpg exists (see HAS_THUMB below).
 
 const HAS_THUMB = new Set([
+  '1hSG0v3EAtz7hNjr7fUt9E7BzR7n-rl2S',
   '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4',
   '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC',
   '1-PZdORIO3tmJ28hAM1ac5-D0KjAXqbaC', '102hhP6HBftqRMjebqe7ziDoGvqXe3uW9', '11p-GAoAQeZKj47rwUOXRP1uzSstOF3BW',
@@ -39,18 +40,20 @@ const link = (title, url) => {
   return { title, url, thumb: thumbFor(key) }
 }
 
-export const featured = drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb3Km0TsexhE6Q')
-// Large blocks shown under the SaaS explainer, in this order
+// The first block on the page
+export const featured = { ...drive('Quellio SaaS Explainer', '1hSG0v3EAtz7hNjr7fUt9E7BzR7n-rl2S'), blurb: 'SaaS explainer video for Quellio, a customer support tool.' }
+// Large blocks shown under the first one, in this order
 export const highlights = [
-  { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
   { ...drive('Pennio App Promo', '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4'), blurb: 'App promo video for Pennio.' },
-  { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
+  { ...drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb3Km0TsexhE6Q'), blurb: 'Animated explainer video for a SaaS product.' },
+  { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
+  // HIDDEN (not published yet): { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true, blurb: 'Talking head video. Ongoing project, not yet published.' },
   { ...drive('Bybit Promo', '1E91iUneAuhp8Xj22c4VGYur42qxr_0g8'), blurb: 'Promo video for Bybit.' },
   { ...drive('FundedFast', '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC'), blurb: 'Promo video for FundedFast.' },
   { ...drive('IS6FX Marketing Clip', '1gIBWu-7v8jKLYSM2o0gWk6o5JB2O25mA'), blurb: 'Marketing clip for IS6FX.' },
   { ...drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'), blurb: 'Tutorial video.' },
-  { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true, blurb: 'IS6FX rebranding academy animation. Ongoing project, not yet published.' },
-  { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true, blurb: 'IS6FX rebranding tutorial video. Ongoing project, not yet published.' },
+  // HIDDEN (not published yet): { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true, blurb: 'IS6FX rebranding academy animation. Ongoing project, not yet published.' },
+  // HIDDEN (not published yet): { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true, blurb: 'IS6FX rebranding tutorial video. Ongoing project, not yet published.' },
 ]
 
 export const sections = [
@@ -61,7 +64,7 @@ export const sections = [
       drive('Clip 3', '11p-GAoAQeZKj47rwUOXRP1uzSstOF3BW'),
       drive('Tutorial', '1tOuF6YvEM6taJ1VK_FeF7Osi67ynJ73T'),
       drive('Course', '1GFo3EfWXJYG1SjWgQpaKJpLU7uXoMAtV'),
-      { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true },
+      // HIDDEN (not published yet): { ...drive('Talking Head', '1zkXzXttWjqCVPVC5RPoy_SJfmtnwQjUg'), ongoing: true },
     ],
   },
   {
@@ -69,8 +72,8 @@ export const sections = [
       link('Tutorial', 'https://youtu.be/FjV2YIQk9VE'),
       link('Academy', 'https://youtu.be/S2hqEc6a_IM'),
       link('Marketing Clip', 'https://www.instagram.com/reel/Ddg2_q9mZ9a/'),
-      { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true },
-      { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true },
+      // HIDDEN (not published yet): { ...drive('Rebranding Project Tutorial', '1RFwtjdQII8zO-totBpVlhL4xy57mIBx_'), ongoing: true },
+      // HIDDEN (not published yet): { ...drive('Rebranding Academy Animation', '16WjPbIgmiHAJY-39kwgxX77en9_6DJEG'), ongoing: true },
     ],
   },
   {
