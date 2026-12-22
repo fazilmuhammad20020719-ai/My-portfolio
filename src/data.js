@@ -3,6 +3,7 @@
 // A thumbnail is used when public/thumbs/<FILE_ID>.jpg exists (see HAS_THUMB below).
 
 const HAS_THUMB = new Set([
+  '1Ym0BPqzLt-3Z4-8h4HLY_Fti1kZjPwPg',
   '1hSG0v3EAtz7hNjr7fUt9E7BzR7n-rl2S',
   '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4',
   '15cgjtxiMpxTX0yzJFvodyMvQ-CqPOmNC',
@@ -41,9 +42,10 @@ const link = (title, url) => {
 }
 
 // The first block on the page
-export const featured = { ...drive('Quellio SaaS Explainer', '1hSG0v3EAtz7hNjr7fUt9E7BzR7n-rl2S'), blurb: 'SaaS explainer video for Quellio, a customer support tool.' }
+export const featured = { ...drive('Nilo App Promo', '1Ym0BPqzLt-3Z4-8h4HLY_Fti1kZjPwPg'), blurb: 'App promo video for Nilo, an email inbox assistant.' }
 // Large blocks shown under the first one, in this order
 export const highlights = [
+  { ...drive('Quellio SaaS Explainer', '1hSG0v3EAtz7hNjr7fUt9E7BzR7n-rl2S'), blurb: 'SaaS explainer video for Quellio, a customer support tool.' },
   { ...drive('Pennio App Promo', '1mqat5TVKQoiXF4MnWU2y5VpqjQ_XWUg4'), blurb: 'App promo video for Pennio.' },
   { ...drive('SaaS Explainer Animation', '1nTgwtcshZ1kenjEIDkDb3Km0TsexhE6Q'), blurb: 'Animated explainer video for a SaaS product.' },
   { ...drive('Only Haters', '1yAgdDHwsl8HsNLDL15JWLjouaw7VYwpR'), blurb: 'Crypto project promo video.' },
